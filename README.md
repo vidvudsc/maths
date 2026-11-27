@@ -1,0 +1,35 @@
+# Maths
+
+Proofs and counterexamples for seven conjectures about digit reversal, trees, Morse link numbers and tetrahedral coins. Each folder gives the original statement, the argument and commands to reproduce the checks.
+
+GPT-6.2 Astra was used in this project to develop and check arguments and prepare the verification materials. The results are presented for independent review. Historical priority has not been established.
+
+| Conjecture | Result | What you can verify |
+| --- | --- | --- |
+| [Gao–Gu 4.13](gao-gu-conjecture-4-13/) | Disproved. At index 785 the predicted exponent of 5 is 8 and the actual exponent is 9. The mismatch repeats every 156250 indices along this progression. | Two exact Python calculations check the first counterexample. Lean proves the infinite family from the walk recurrence. |
+| [Gao–Gu 4.7](postnikov-morse-link-period/) | Disproved as stated for pure periodicity. Modulo 2187 the terms at indices 1 and 163 differ, and the period of 162 begins at index 2. | A full integer path count and a four-state modular calculation reproduce the discrepancy. |
+| [Reynolds’s edge contraction conjecture](edge-contraction-mode-stability/) | Disproved. Contracting one edge in a 2882-vertex tree changes the unique most frequent independent-set size from 1255 to 1253. | Two programs check the smaller witness. A second witness also has a Lean certificate. |
+| [Holt’s symmetric palintiple conjecture](symmetric-palintiple-conjecture/) | Proved. In a symmetric palintiple with multiplier n, every carry is divisible by n−1. | Lean derives the divisibility from the multiplication columns and the symmetry conditions. |
+| [Kendrick 39](kendrick-conjecture-39/) | Proved. Every Young graph in the stated family is isomorphic to Y(8,5). | A symbolic Python check covers every parameter. Lean checks the lemma that excludes other transitions. |
+| [Kendrick 41](kendrick-conjecture-41/) | Proved. Every Young graph in the stated family is isomorphic to Y(36,10). | Lean checks the isomorphism, including its action on both pivot types. Python independently checks the transitions. |
+| [Mathar’s tetrahedral coin formulas](tetrahedral-coin-conjecture/) | Proved as consequences of an earlier theorem of Robles-Pérez and Rosales. | The written proof derives the recurrence for every index in its range. Python verifies all 25 generating-function numerator coefficients. |
+
+## Three additional questions from Kendrick
+
+Kendrick also asked about three specific pairs of Young graphs. Two pairs are isomorphic, and the third has different counts of four-edge walks from the starting vertex to an even pivot. The [graph comparisons](kendrick-young-graph-comparisons/) contain the explicit bijections and a checker for all three answers.
+
+## Reproduce a result
+
+For example, from the repository root, run the following to check the smallest counterexample to Gao–Gu 4.13 using Python 3 and its standard library.
+
+```sh
+python3 -B gao-gu-conjecture-4-13/verify.py
+```
+
+For the Lean proof of the infinite family, run the following with Elan installed.
+
+```sh
+lean +leanprover/lean4:v4.33.1 gao-gu-conjecture-4-13/Counterexamples.lean
+```
+
+The other Lean folders pin their own toolchain and mathlib revision. Their READMEs give the setup commands and identify the exact theorem checked.
