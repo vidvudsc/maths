@@ -1,5 +1,7 @@
 # Maths
 
+Chat solve some conjectures, make no mistakes.
+
 Proofs and counterexamples for conjectures about digit reversal, trees, Morse link numbers and tetrahedral coins. Each folder gives the original statement, the argument and commands to reproduce the checks.
 
 GPT-6.2 Astra was used in this project to develop and check arguments and prepare the verification materials. The results are presented for independent review. Historical priority has not been established.
