@@ -21,6 +21,17 @@ GPT-6.2 Astra was used in this project to develop and check arguments and prepar
 
 Kendrick also asked about three specific pairs of Young graphs. Two pairs are isomorphic, and the third has different counts of four-edge walks from the starting vertex to an even pivot. The [graph comparisons](kendrick-young-graph-comparisons/) contain the explicit bijections and a checker for all three answers.
 
+## Domination polynomials
+
+These six results include written arguments and reproducible checks. Independent mathematical review remains open.
+
+- [Tree leaf deletion](burcroff-obrien-tree-leaf-deletion/) — An explicit tree where removing one leaf moves the unique peak from 6,229 to 6,227.
+- [Galvin–Zhang Conjecture 1.8](galvin-zhang-conjecture-1-8/) — A proposed proof of ultra log-concavity for powers of paths and cycles.
+- [Burcroff–O’Brien’s spider conjecture](burcroff-obrien-spider-conjecture/) — A proposed proof of unimodality and the leaf-deletion mode bound for spiders with legs of lengths one through three.
+- [Caterpillar trees](caterpillar-domination-log-concavity/) — A proposed proof of log-concavity for every caterpillar. Overlap with other reported work remains under review.
+- [Cartesian products of complete graphs](hamming-graph-domination-unimodality/) — A proposed proof of unimodality for every finite Cartesian product of complete graphs, including hypercubes.
+- [Graphs with a universal vertex](universal-vertex-domination-unimodality/) — A proposed proof of unimodality at every order, with an extension to vertices missing at most two neighbors.
+
 ## Reproduce a result
 
 For example, from the repository root, run the following to check the smallest counterexample to Gao–Gu 4.13 using Python 3 and its standard library.
