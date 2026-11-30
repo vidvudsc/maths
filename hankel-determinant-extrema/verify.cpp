@@ -14,6 +14,7 @@ constexpr int capacity = 21;
 class Enumeration {
     int n, length;
     int max_gram;
+    bool signs_only;
     Integer target;
     std::vector<int> order, starts, word, zeroes;
     std::array<std::array<Integer, capacity>, capacity> triangular{};
@@ -86,6 +87,7 @@ class Enumeration {
         int first=std::max(0,pos-n+1), last=std::min(n-1,pos);
         int old_sign=first_sign[parity];
         for (int entry : {0,1,-1}) {
+            if (signs_only && entry == 0) continue;
             if (entry<0 && !old_sign) continue;
             word[pos]=entry;
             if (entry) first_sign[parity]=1;
@@ -121,7 +123,7 @@ class Enumeration {
         return out;
     }
 public:
-    Enumeration(int size,Integer bound): n(size),length(2*n-1),max_gram(size<=15?size:14),target(bound),word(length),zeroes(n) {
+    Enumeration(int size,Integer bound,bool signs): n(size),length(2*n-1),max_gram(size<=15?size:14),signs_only(signs),target(bound),word(length),zeroes(n) {
         int left=n/2, right=left+n-1;
         for (int i=right; i>=left; --i) order.push_back(i);
         starts.push_back(left);
@@ -138,8 +140,9 @@ public:
     }
 };
 int main(int argc,char**argv) {
-    if (argc!=3) return 2;
+    bool signs = argc == 4 && std::string(argv[3]) == "--signs";
+    if (argc != 3 && !signs) return 2;
     int n=std::atoi(argv[1]); Integer b=std::atoll(argv[2]);
     if (n<1 || n>20 || b<=0) return 2;
-    Enumeration(n,b).run();
+    Enumeration(n,b,signs).run();
 }

@@ -8,6 +8,7 @@ GPT-6.2 Astra was used in this project to develop and check arguments and prepar
 
 | Conjecture | Result | What you can verify |
 | --- | --- | --- |
+| [Shallit’s Hankel maximizers](shallit-hankel-maximizers/) | Disproved at order 20. A ternary Hankel determinant exceeds every sign-only Hankel determinant. | Two exhaustive verifiers and an explicit conference matrix. |
 | [Alcover’s Hankel minimizers](alcover-hankel-minimizers/) | The universal no-zero claim fails at order three. | Lean checks a minimizing matrix with a zero entry. |
 | [Hankel determinant extrema](hankel-determinant-extrema/) | Both extrema determined at every order from 13 through 19. | Exact exhaustive verification over ternary Hankel matrices. |
 | [Kurkov’s extended Stirling triangle A358631](kurkov-a358631/) | All four identities proved for every index. | Lean verifies the individual rows, alternating sums, generating polynomials and totals by binary weight. |
