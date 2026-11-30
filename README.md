@@ -2,12 +2,13 @@
 
 Chat solve some conjectures, make no mistakes.
 
-Proofs and counterexamples for conjectures about digit reversal, trees, Morse link numbers and tetrahedral coins. Each folder gives the original statement, the argument and commands to reproduce the checks.
+Proofs and counterexamples for conjectures about integer sequences, digit reversal, trees, Morse link numbers and tetrahedral coins. Each folder gives the original statement, the argument and commands to reproduce the checks.
 
 GPT-6.2 Astra was used in this project to develop and check arguments and prepare the verification materials. The results are presented for independent review. Historical priority has not been established.
 
 | Conjecture | Result | What you can verify |
 | --- | --- | --- |
+| [Shannon’s permutation conjecture for A384275](shannon-a384275-permutation/) | Every positive integer occurs exactly once. | Lean checks the proof from the greedy sequence definition. |
 | [Gao–Gu 4.13](gao-gu-conjecture-4-13/) | Disproved. At index 785 the predicted exponent of 5 is 8 and the actual exponent is 9. The mismatch repeats every 156250 indices along this progression. | Two exact Python calculations check the first counterexample. Lean proves the infinite family from the walk recurrence. |
 | [Exact eventual period of the Morse-link numbers](morse-link-exact-period/out/exact-period.pdf) | For every r ≥ 3, the least eventual period modulo 3ʳ is exactly 2 × 3^(r−3). | The paper proves the formula by induction. The [Python verifier](morse-link-exact-period/verify.py) checks the base cases and tests the shift congruence independently. |
 | [Gao–Gu 4.7](postnikov-morse-link-period/) | Disproved as stated for pure periodicity. Modulo 2187 the terms at indices 1 and 163 differ, and the period of 162 begins at index 2. | A full integer path count and a four-state modular calculation reproduce the discrepancy. |
