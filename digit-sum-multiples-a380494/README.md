@@ -10,11 +10,7 @@ If a base d occurs infinitely often, every positive multiple x of d appears. An 
 
 It remains to find one recurring base. Suppose none recurs. The bases then eventually exceed every fixed threshold. Only finitely many powers of ten can occur as terms, since each one would be followed by a step with base 2. Take a sufficiently late tail of the sequence and choose a step whose base d is the minimum on that tail. Its successor w has D(w)+1 ≥ d. The minimum d can be taken arbitrarily large.
 
-Set j = ⌊log₁₀ d⌋−1 and k = (10ʲ−1)/9. For large d we have j+2 ≤ k and
-
-[
-10^{j+1}le d<10^{j+2}le 10^k.
-]
+Set j = ⌊log₁₀ d⌋−1 and k = (10ʲ−1)/9. For large d we have j + 2 ≤ k and 10^(j + 1) ≤ d < 10^(j + 2) ≤ 10^k.
 
 Consider the eligible multiple z = d(10ᵏ−1). Its digit sum is exactly 9k. Indeed, z consists of a high block d−1 and a low block 10ᵏ−d padded to k places. The two blocks are complementary to 10ᵏ−1, so their digit sums add to 9k.
 
