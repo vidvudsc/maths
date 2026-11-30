@@ -8,6 +8,7 @@ GPT-6.2 Astra was used in this project to develop and check arguments and prepar
 
 | Conjecture | Result | What you can verify |
 | --- | --- | --- |
+| [Falcoz–Angelini digit-sum-square conjecture](falcoz-angelini-a308727/) | Every positive integer occurs exactly once. | Lean checks the digit counts, square identities and global bound. |
 | [Shannon’s permutation conjecture for A356430](shannon-a356430-permutation/) | Every positive integer occurs exactly once. | Lean verifies the divisor-count recurrence and the permutation proof. |
 | [Shannon’s permutation conjecture for A356431](shannon-a356431-permutation/) | Every positive integer occurs exactly once. | Lean verifies the divisor-count recurrence and the permutation proof. |
 | [Shannon’s permutation conjecture for A384275](shannon-a384275-permutation/) | Every positive integer occurs exactly once. | Lean checks the proof from the greedy sequence definition. |
