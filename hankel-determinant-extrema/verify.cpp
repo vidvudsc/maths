@@ -9,10 +9,11 @@
 
 using Integer = std::int64_t;
 using Wide = __int128_t;
-constexpr int capacity = 18;
+constexpr int capacity = 21;
 
 class Enumeration {
     int n, length;
+    int max_gram;
     Integer target;
     std::vector<int> order, starts, word, zeroes;
     std::array<std::array<Integer, capacity>, capacity> triangular{};
@@ -89,21 +90,25 @@ class Enumeration {
             word[pos]=entry;
             if (entry) first_sign[parity]=1;
             else for (int i=first; i<=last; ++i) ++zeroes[i];
-            int used=std::max(0,depth+1-n);
+            int used=std::min(max_gram, std::max(0,depth+1-n));
             if ((entry==0 || depth+1==n) && !can_reach(minor,used)) {
                 ++rejected;
             } else if (depth+1<n) {
                 extend(depth+1,minor);
             } else {
-                Integer next=border(used);
-                if (!can_reach(next,used+1)) ++rejected;
+                Integer next = used < max_gram ? border(used) : minor;
+                if (!can_reach(next,std::min(max_gram,used+1))) ++rejected;
                 else if (depth+1<length) extend(depth+1,next);
                 else {
                     Integer d=fixed_determinant();
-                    assert(Wide(d)*d==next);
-                    record(d,1);
-                    if (n%2) record(-d,-1);
-                    ++leaves;
+                    if (max_gram == n) assert(Wide(d)*d == next);
+                    if (std::abs(d) < target) {
+                        ++rejected;
+                    } else {
+                        record(d,1);
+                        if (n%2) record(-d,-1);
+                        ++leaves;
+                    }
                 }
             }
             if (!entry) for (int i=first; i<=last; ++i) --zeroes[i];
@@ -116,7 +121,7 @@ class Enumeration {
         return out;
     }
 public:
-    Enumeration(int size,Integer bound): n(size),length(2*n-1),target(bound),word(length),zeroes(n) {
+    Enumeration(int size,Integer bound): n(size),length(2*n-1),max_gram(size<=15?size:14),target(bound),word(length),zeroes(n) {
         int left=n/2, right=left+n-1;
         for (int i=right; i>=left; --i) order.push_back(i);
         starts.push_back(left);
@@ -135,6 +140,6 @@ public:
 int main(int argc,char**argv) {
     if (argc!=3) return 2;
     int n=std::atoi(argv[1]); Integer b=std::atoll(argv[2]);
-    if (n<1 || n>15 || b<=0) return 2;
+    if (n<1 || n>20 || b<=0) return 2;
     Enumeration(n,b).run();
 }

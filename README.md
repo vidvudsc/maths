@@ -9,7 +9,7 @@ GPT-6.2 Astra was used in this project to develop and check arguments and prepar
 | Conjecture | Result | What you can verify |
 | --- | --- | --- |
 | [Alcover’s Hankel minimizers](alcover-hankel-minimizers/) | The universal no-zero claim fails at order three. | Lean checks a minimizing matrix with a zero entry. |
-| [Hankel determinant extrema](hankel-determinant-extrema/) | Both extrema determined at orders 13, 14 and 15. | Exact exhaustive verification over ternary Hankel matrices. |
+| [Hankel determinant extrema](hankel-determinant-extrema/) | Both extrema determined at every order from 13 through 19. | Exact exhaustive verification over ternary Hankel matrices. |
 | [Kurkov’s extended Stirling triangle A358631](kurkov-a358631/) | All four identities proved for every index. | Lean verifies the individual rows, alternating sums, generating polynomials and totals by binary weight. |
 | [Hoft’s run-length conjecture A395533](hoft-a395533/) | Disproved. The first exact 14-run starts before the first exact 13-run. | Two exhaustive integer scans give both first occurrences. |
 | [Digit-sum multiples A380494](digit-sum-multiples-a380494/) | Every positive integer occurs exactly once. | Lean checks the complementary-digit construction and the proof of recurrence. |
