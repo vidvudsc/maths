@@ -29,7 +29,7 @@ Choose an odd prime larger than a + 2. Its difference with a is a positive digit
 
 ## Verification
 
-[Reduction.lean](Reduction.lean) includes the sequence definitions and proves the implication from the two prime estimates to bijectivity. The analytic input is supplied by the published paper. The official checker accepted the reduction, and the submission is available for review. [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/132361) · [Published paper](https://doi.org/10.1112/plms.12040)
+[Reduction.lean](Reduction.lean) includes the sequence definitions and checks the argument from the published theorem at exponent 3/5 all the way to bijectivity. Its final theorem takes the statement of Theorem 1.1 at that exponent as an explicit hypothesis. Lean verifies both prime estimates from this hypothesis as well as their application to the sequence. The proof of Theorem 1.1 itself is supplied by the paper. The official checker accepted the reduction, and the submission is available for review. [Left to Solve submission](https://github.com/lefttosolve2/open-math-agents/pull/132361) · [Published paper](https://doi.org/10.1112/plms.12040)
 
 With Lean 4.33.1 and Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`, run
 

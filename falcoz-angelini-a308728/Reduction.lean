@@ -395,3 +395,96 @@ theorem main : H1 → H2 → Set.BijOn OMA.S_oeis_a308728.a {n : ℕ | 1 ≤ n} 
 end OMA.R_oeis_a308728_R1
 
 #print axioms OMA.R_oeis_a308728_R1.main
+
+
+namespace PrimeDigitAnalytic
+
+open Filter Topology
+
+/-- Theorem 1.1 of Matomäki, Maynard and Shao, specialized to θ = 3/5. -/
+def AlmostEqualThreePrimes : Prop :=
+  ∃ T : ℕ, ∀ n ≥ T, Odd n → ∃ p q r : ℕ,
+    p.Prime ∧ q.Prime ∧ r.Prime ∧ p + q + r = n ∧
+    (∀ u ∈ [p,q,r], |(u : ℝ) - (n : ℝ)/3| ≤ (n : ℝ) ^ (3/5 : ℝ))
+
+private lemma precision (J : ℕ) (hJ : 0 < J) :
+    ∃ T : ℕ, ∀ n ≥ T, (n : ℝ) ^ (3/5 : ℝ) * J ≤ n := by
+  have ht := (tendsto_rpow_neg_atTop (y := (2/5 : ℝ)) (by norm_num)).comp
+    (tendsto_natCast_atTop_atTop (R := ℝ))
+  have hj : (0:ℝ) < J := by exact_mod_cast hJ
+  have h := ht.eventually_lt_const (show (0:ℝ) < 1/(J:ℝ) by positivity)
+  obtain ⟨T,hT⟩ := eventually_atTop.mp h
+  refine ⟨T+1,fun n hn => ?_⟩
+  have hp : (0:ℝ) < n := by exact_mod_cast (show 0 < n by omega)
+  have he : (n:ℝ) ^ (-(2/5:ℝ)) < 1/(J:ℝ) := hT n (by omega)
+  have he' := (lt_div_iff₀ hj).mp he
+  have hr : (n:ℝ) ^ (3/5:ℝ) = (n:ℝ) ^ (-(2/5:ℝ)) * n := by
+    conv_lhs => rw [show (3/5:ℝ) = -(2/5:ℝ)+1 by norm_num, Real.rpow_add hp,Real.rpow_one]
+  rw [hr]
+  nlinarith only [mul_lt_mul_of_pos_right he' hp]
+
+private lemma balanced (h : AlmostEqualThreePrimes) : ∃ T : ℕ, ∀ n ≥ T, Odd n →
+    ∃ p q r : ℕ, p.Prime ∧ q.Prime ∧ r.Prime ∧ p+q+r=n ∧
+    (29*n ≤ 100*p ∧ 100*p ≤ 38*n) ∧ (29*n ≤ 100*q ∧ 100*q ≤ 38*n) ∧
+    (29*n ≤ 100*r ∧ 100*r ≤ 38*n) := by
+  obtain ⟨A,hA⟩ := h
+  obtain ⟨B,hB⟩ := precision 100 (by decide)
+  refine ⟨max A B,fun n hn ho => ?_⟩
+  obtain ⟨p,q,r,hp,hq,hr,hs,he⟩ := hA n (by omega) ho
+  have hprec := hB n (by omega)
+  norm_num at hprec
+  have each (u : ℕ) (hu : u ∈ [p,q,r]) : 29*n ≤ 100*u ∧ 100*u ≤ 38*n := by
+    obtain ⟨hl,hh⟩ := abs_le.mp (he u hu)
+    constructor
+    · exact_mod_cast (by linarith : (29:ℝ)*n ≤ 100*u)
+    · exact_mod_cast (by linarith : (100:ℝ)*u ≤ 38*n)
+  exact ⟨p,q,r,hp,hq,hr,hs,each p (by simp),each q (by simp),each r (by simp)⟩
+
+private lemma gap (h : AlmostEqualThreePrimes) :
+    ∀ J : ℕ, 0 < J → ∃ N : ℕ, ∀ d ≥ N, ∃ p : ℕ, p.Prime ∧ d < p ∧ J*(p-d) ≤ d := by
+  intro J hJ
+  obtain ⟨A,hA⟩ := h
+  obtain ⟨B,hB⟩ := precision (100*J) (by omega)
+  refine ⟨max (max A B) (12*J),fun d hd => ?_⟩
+  let s := d/(12*J)
+  have hs : 1 ≤ s := (Nat.le_div_iff_mul_le (by omega : 0 < 12*J)).mpr (by omega)
+  have h1 : s*(12*J) ≤ d := Nat.div_mul_le_self _ _
+  have h2 : d < (s+1)*(12*J) := by
+    have h := Nat.mod_lt d (by omega : 0 < 12*J)
+    have ht := Nat.mod_add_div d (12*J)
+    change d < (d/(12*J)+1)*(12*J)
+    nlinarith
+  let c := 2*(d/2)+1+2*s
+  have hc : d+2*s ≤ c ∧ c ≤ d+1+2*s := by dsimp [c]; omega
+  let n := 3*c
+  have hn : max A B ≤ n := by dsimp [n]; omega
+  have ho : Odd n := ⟨3*(d/2)+3*s+1,by dsimp [n,c]; omega⟩
+  obtain ⟨p,q,r,hp,_,_,_,he⟩ := hA n (by omega) ho
+  have hbnd : n ≤ 100*J*s := by
+    have hJs : J ≤ J*s := Nat.le_mul_of_pos_right _ hs
+    have hsJ : s ≤ J*s := Nat.le_mul_of_pos_left _ hJ
+    dsimp [n]
+    nlinarith only [h2,hc.2,hJs,hsJ,hs]
+  have hprec := hB n (by omega)
+  push_cast at hprec
+  have hsreal : (n : ℝ) ^ (3/5:ℝ) ≤ s := by
+    have hcmp : (n:ℝ) ≤ (100*(J:ℝ))*s := by exact_mod_cast hbnd
+    have hpos : (0:ℝ) < 100*J := by positivity
+    apply le_of_mul_le_mul_right (a := 100*(J:ℝ)) _ hpos
+    linarith
+  obtain ⟨hl,hu⟩ := abs_le.mp (he p (by simp))
+  have hcn : (n:ℝ) = 3*c := by exact_mod_cast (rfl : n=3*c)
+  have hlow : c ≤ p+s := by exact_mod_cast (by linarith : (c:ℝ) ≤ p+s)
+  have hupp : p ≤ c+s := by exact_mod_cast (by linarith : (p:ℝ) ≤ c+s)
+  refine ⟨p,hp,by omega,?_⟩
+  have hsub : p-d ≤ 4*s := by omega
+  exact (Nat.mul_le_mul_left J hsub).trans (by nlinarith only [h1,Nat.zero_le (J*s)])
+
+/-- The complete sequence conjecture from the published almost-equal-primes theorem. -/
+theorem permutation_of_almost_equal_three_primes (h : AlmostEqualThreePrimes) :
+    Set.BijOn OMA.S_oeis_a308728.a {n : ℕ | 1 ≤ n} {m : ℕ | 1 ≤ m} :=
+  OMA.R_oeis_a308728_R1.main (balanced h) (gap h)
+
+end PrimeDigitAnalytic
+
+#print axioms PrimeDigitAnalytic.permutation_of_almost_equal_three_primes
