@@ -8,6 +8,7 @@ GPT-6.2 Astra was used in this project to develop and check arguments and prepar
 
 | Conjecture | Result | What you can verify |
 | --- | --- | --- |
+| [Hoft’s run-length conjecture A395533](hoft-a395533/) | Disproved. The first exact 14-run starts before the first exact 13-run. | Two exhaustive integer scans give both first occurrences. |
 | [Digit-sum multiples A380494](digit-sum-multiples-a380494/) | Every positive integer occurs exactly once. | Lean checks the complementary-digit construction and the proof of recurrence. |
 | [Falcoz–Angelini digit-sum-square conjecture](falcoz-angelini-a308727/) | Every positive integer occurs exactly once. | Lean checks the digit counts, square identities and global bound. |
 | [Angelini–Falcoz digit-sum-prime conjecture](falcoz-angelini-a308728/) | Every positive integer occurs exactly once, by a theorem of Matomäki, Maynard and Shao. | Lean checks the deduction from Theorem 1.1 at exponent 3/5. |
