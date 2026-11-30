@@ -12,10 +12,9 @@ If z is smaller than 10^(K·d), put L = 10^K + 1. Consider decimal strings forme
 
 **Connecting digit sums.** For every d ≥ 1 there are positive s and t satisfying
 
-[
-a+s,quad s+t,quad t+d 	ext{are squares},qquad
-sle tle 1000(a+2)d.
-]
+
+- The sums a + s, s + t and t + d are squares.
+- The sizes satisfy s ≤ t ≤ 1000(a + 2)d.
 
 To construct them, let n be the integer part of √(d+a). Choose b from n+5 and n+6 so that b² and d+a have opposite parity. Write b²−(d+a) = 2r+1, and set s = b²−a and t = r²−d. The three squares are b², (r+1)² and r². The inequalities n² ≤ d+a < (n+1)² give 3n+8 ≤ r ≤ 6n+18. Substitution gives the displayed bounds, including positivity.
 
